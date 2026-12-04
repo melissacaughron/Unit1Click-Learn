@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atoms, Elements & Compounds: Click and Learn (TEKS 7.6A, 7.6B)</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7fa;--card:#fff;--ink:#14213d;--mute:#4a5873;--line:#c9d6e2;--acc:#0e7c86;--accsoft:#d9f0f1;--ok:#1b7f3b;--okbg:#e0f4e6;--bad:#a8321f;--badbg:#fbe4df;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a2b;--card:#17263c;--ink:#e8eef7;--mute:#a9b7cc;--line:#2d4260;--acc:#5fd0d9;--accsoft:#14424a;--ok:#7be39a;--okbg:#17402a;--bad:#ff9d8a;--badbg:#4a2620}}
+:root[data-theme="dark"]{--bg:#0f1a2b;--card:#17263c;--ink:#e8eef7;--mute:#a9b7cc;--line:#2d4260;--acc:#5fd0d9;--accsoft:#14424a;--ok:#7be39a;--okbg:#17402a;--bad:#ff9d8a;--badbg:#4a2620}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;font-size:17px}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.7rem;line-height:1.2;margin:8px 0 6px}
+h2{font-size:1.25rem;margin:0 0 8px}
+p{margin:0 0 10px;max-width:68ch}
+.goal{color:var(--mute);font-size:.95rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 14px}
+.tabs button{font:inherit;font-weight:600;font-size:.95rem;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs button[aria-selected=true]{color:#07222a}}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px}
+.panel[hidden]{display:none}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:12px 0}
+.pick button{font:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;color:var(--ink);text-align:center}
+.pick button[aria-pressed=true]{border-color:var(--acc);background:var(--accsoft)}
+.pick svg{width:100%;height:76px;display:block}
+.pick b{font-size:1.05rem}
+.detail{background:var(--accsoft);border-radius:12px;padding:14px;margin-top:6px}
+.detail dl{margin:8px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px}
+.detail dt{font-weight:600}.detail dd{margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chips button{font:inherit;font-size:1.6rem;padding:8px 16px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--acc);background:var(--accsoft)}
+.note{background:var(--accsoft);border-radius:10px;padding:12px 14px;min-height:3.2em}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;margin:10px 0}
+.tile{font:inherit;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 2px;cursor:pointer;text-align:center;line-height:1.2}
+.tile small{display:block;font-size:.65rem;color:var(--mute)}
+.tile b{font-size:1.1rem}
+.tile[aria-pressed=true]{border-color:var(--acc);background:var(--accsoft)}
+.big{font-size:2.2rem;font-weight:700;margin:6px 0}
+.row{display:flex;gap:10px;align-items:center;margin:8px 0;flex-wrap:wrap}
+input[type=number]{font:inherit;width:78px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.go{font:inherit;font-weight:600;padding:9px 16px;border-radius:10px;border:2px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .go{color:#07222a}}
+.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.fb{margin-top:8px;padding:10px 12px;border-radius:10px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}
+.q{border-top:1px solid var(--line);padding:14px 0}
+.q:first-of-type{border-top:0}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opts button{font:inherit;text-align:left;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button.right{border-color:var(--ok);background:var(--okbg)}.opts button.wrong{border-color:var(--bad);background:var(--badbg)}
+.score{font-weight:700;font-size:1.1rem}
+@media (prefers-reduced-motion:no-preference){.detail,.note,.fb{animation:pop .2s ease-out}@keyframes pop{from{opacity:.3;transform:translateY(4px)}}}
+</style></head><body><main>
+<h1>Atoms, Elements &amp; Compounds</h1>
+<p class="goal"><b>7.6A</b> Compare and contrast elements and compounds in terms of atoms and molecules, chemical symbols, and chemical formulas.<br><b>7.6B</b> Use the periodic table to identify the atoms and the number of each kind within a chemical formula.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+
+<section class="panel" id="p0"><h2>Click each particle to compare</h2>
+<p>An element has only one kind of atom. A compound has atoms of two or more elements joined together. Pick a card to see which it is.</p>
+<div class="pick" id="pick"></div><div class="detail" id="detail"><p>Choose a card above to begin.</p></div></section>
+
+<section class="panel" id="p1" hidden><h2>Read a chemical formula</h2>
+<p>Click each part of this formula to see what it means.</p>
+<div class="chips" id="anat"></div><div class="note" id="anatNote">Click a part of <b>3Ca(OH)<sub>2</sub></b>.</div>
+<h2 style="margin-top:20px">Symbols: capital letters matter</h2>
+<p>The first letter of a symbol is always capital. A second letter is always lowercase. Click to compare.</p>
+<div class="chips" id="sym"></div><div class="note" id="symNote">Click <b>Co</b> or <b>CO</b>.</div></section>
+
+<section class="panel" id="p2" hidden><h2>Count the atoms</h2>
+<p>1) Find each symbol. 2) A subscript counts only the atom (or the parentheses group) right before it. 3) A subscript after parentheses multiplies everything inside. 4) A big number in front multiplies the whole formula. No subscript means 1.</p>
+<p><b>Periodic table helper:</b> tap an element to see its name and atomic number.</p>
+<div class="tiles" id="tiles"></div><div class="note" id="tileNote">Tap an element tile.</div>
+<h2 style="margin-top:20px">Try it</h2>
+<div class="chips" id="fpick"></div>
+<div class="big" id="fbig"></div><div id="rows"></div>
+<div class="row"><button class="go" id="chk">Check my counts</button><button class="go ghost" id="show">Show me how</button></div>
+<div id="cfb"></div></section>
+
+<section class="panel" id="p3" hidden><h2>Check yourself</h2><div id="quiz"></div><p class="score" id="score"></p></section>
+</main>
+<script>
+const COL={H:["#dbe7f3","#14213d"],O:["#e4572e","#fff"],C:["#3b3f4a","#fff"],He:["#f2c14e","#14213d"],Fe:["#a8806c","#fff"],N:["#3d6fd6","#fff"],S:["#e0b800","#14213d"],Ca:["#7a9b57","#fff"],Al:["#9aa5b1","#14213d"],Na:["#8a5fd1","#fff"],Cl:["#3aa76d","#fff"],Mg:["#4b9e8f","#fff"]};
+const NAME={H:["Hydrogen",1],He:["Helium",2],C:["Carbon",6],N:["Nitrogen",7],O:["Oxygen",8],Na:["Sodium",11],Mg:["Magnesium",12],Al:["Aluminum",13],S:["Sulfur",16],Cl:["Chlorine",17],Ca:["Calcium",20],Fe:["Iron",26]};
+const sub=f=>f.replace(/(\d+)/g,(m,d,i)=>i===0&&/^\d/.test(f)?d:"<sub>"+d+"</sub>");
+const $=id=>document.getElementById(id);
+// Tabs
+const TABS=["Elements vs. compounds","Formulas &amp; symbols","Count the atoms","Check yourself"];
+TABS.forEach((t,i)=>{const b=document.createElement("button");b.innerHTML=t;b.setAttribute("role","tab");b.onclick=()=>show(i);$("tabs").appendChild(b)});
+function show(n){[...$("tabs").children].forEach((b,i)=>b.setAttribute("aria-selected",i===n));for(let i=0;i<4;i++)$("p"+i).hidden=i!==n}
+show(0);
+// Tab 0
+const P=[
+{f:"O2",n:"Oxygen gas",a:[["O",30,38],["O",70,38]],el:1,mol:1,sym:"O",txt:"Two oxygen atoms joined. Same kind of atom, so it is an element, but it is a molecule."},
+{f:"He",n:"Helium",a:[["He",50,38]],el:1,mol:0,sym:"He",txt:"A single helium atom on its own. It is an element and is not a molecule."},
+{f:"Fe",n:"Iron",a:[["Fe",50,38]],el:1,mol:0,sym:"Fe",txt:"Iron is an element. Its symbol is on the periodic table, and its formula is just its symbol."},
+{f:"H2O",n:"Water",a:[["O",50,28],["H",24,58],["H",76,58]],el:0,mol:1,sym:"H, O",txt:"Two hydrogen atoms and one oxygen atom joined. Two kinds of atoms, so it is a compound, and it is a molecule."},
+{f:"CO2",n:"Carbon dioxide",a:[["O",22,38],["C",50,38],["O",78,38]],el:0,mol:1,sym:"C, O",txt:"One carbon atom and two oxygen atoms. Two kinds of atoms, so it is a compound."},
+{f:"CH4",n:"Methane",a:[["C",50,38],["H",50,12],["H",50,64],["H",22,38],["H",78,38]],el:0,mol:1,sym:"C, H",txt:"One carbon atom and four hydrogen atoms. Two kinds of atoms, so it is a compound."}];
+const atomSVG=a=>'<svg viewBox="0 0 100 76" aria-hidden="true">'+a.map(([e,x,y])=>{const r=e==="H"?10:14;return `<circle cx="${x}" cy="${y}" r="${r}" fill="${COL[e][0]}" stroke="#14213d" stroke-opacity=".35"/><text x="${x}" y="${y+4}" font-size="${e==="H"?10:12}" font-weight="700" text-anchor="middle" fill="${COL[e][1]}">${e}</text>`}).join("")+"</svg>";
+P.forEach((p,i)=>{const b=document.createElement("button");b.setAttribute("aria-pressed","false");b.innerHTML=atomSVG(p.a)+"<b>"+sub(p.f)+"</b><br><small>"+p.n+"</small>";
+b.onclick=()=>{[...$("pick").children].forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");
+$("detail").innerHTML=`<h2>${p.n}, ${sub(p.f)}</h2><p>${p.txt}</p><dl><dt>Element or compound?</dt><dd>${p.el?"Element (one kind of atom)":"Compound (two or more kinds of atoms)"}</dd><dt>Molecule?</dt><dd>${p.mol?"Yes, two or more atoms joined":"No, a single atom"}</dd><dt>Chemical symbols</dt><dd>${p.sym}</dd><dt>Chemical formula</dt><dd>${sub(p.f)}${p.el&&!p.mol?" (just the symbol)":""}</dd></dl>`};$("pick").appendChild(b)});
+// Tab 1
+const AN=[["3","3","Coefficient. It multiplies the whole formula: there are 3 units of Ca(OH)<sub>2</sub>."],["Ca","Ca","Chemical symbol for calcium. Calcium is an element on the periodic table."],["(OH)","(OH)","A group in parentheses. O and H stay together as a group. This group contains 2 kinds of atoms."],["<sub>2</sub>","₂","Subscript after the parentheses. It multiplies everything inside: 2 O and 2 H in each unit."]];
+AN.forEach(([h,l,t])=>{const b=document.createElement("button");b.innerHTML=h;b.setAttribute("aria-pressed","false");b.onclick=()=>{[...$("anat").children].forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");$("anatNote").innerHTML=t};$("anat").appendChild(b)});
+[["Co","<b>Co</b> is one element: cobalt. A capital then a lowercase letter means one symbol, one atom type."],["CO","<b>CO</b> is a compound: carbon monoxide. C (carbon) and O (oxygen) are two capital letters, so two elements."]].forEach(([h,t])=>{const b=document.createElement("button");b.textContent=h;b.setAttribute("aria-pressed","false");b.onclick=()=>{[...$("sym").children].forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");$("symNote").innerHTML=t};$("sym").appendChild(b)});
+// Tab 2
+Object.entries(NAME).sort((a,b)=>a[1][1]-b[1][1]).forEach(([s,[n,z]])=>{const b=document.createElement("button");b.className="tile";b.setAttribute("aria-pressed","false");b.innerHTML=`<small>${z}</small><b>${s}</b><small>${n}</small>`;b.onclick=()=>{[...$("tiles").children].forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");$("tileNote").innerHTML=`<b>${s}</b> is ${n}, atomic number ${z}.`};$("tiles").appendChild(b)});
+function parse(f){let m=f.match(/^(\d+)(.*)$/),k=1;if(m){k=+m[1];f=m[2]}const st=[{}];let i=0;
+while(i<f.length){const c=f[i];if(c==="("){st.push({});i++}else if(c===")"){i++;let d="";while(/\d/.test(f[i]||""))d+=f[i++];const g=st.pop(),t=st[st.length-1];for(const e in g)t[e]=(t[e]||0)+g[e]*(+d||1)}else{let e=c;i++;if(/[a-z]/.test(f[i]||"")){e+=f[i++]}let d="";while(/\d/.test(f[i]||""))d+=f[i++];const t=st[st.length-1];t[e]=(t[e]||0)+(+d||1)}}
+const r={};for(const e in st[0])r[e]=st[0][e]*k;return r}
+const F=["H2O","CO2","C6H12O6","Ca(OH)2","Al2(SO4)3","2NH3","3Mg(OH)2"];
+const HOW={"H2O":"H has subscript 2. O has no subscript, so 1.","CO2":"C has no subscript (1). O has subscript 2.","C6H12O6":"Read each symbol with its subscript: C 6, H 12, O 6.","Ca(OH)2":"Ca is 1. The 2 after the parentheses doubles O and H: O 1×2 = 2, H 1×2 = 2.","Al2(SO4)3":"Al is 2. Inside the parentheses, S is 1 and O is 4. The 3 multiplies them: S 1×3 = 3, O 4×3 = 12.","2NH3":"In NH<sub>3</sub>: N 1, H 3. The 2 in front doubles it: N 2, H 6.","3Mg(OH)2":"In Mg(OH)<sub>2</sub>: Mg 1, O 2, H 2. The 3 in front triples it: Mg 3, O 6, H 6."};
+let cur=null,ans={};
+function pickF(f,btn){cur=f;ans=parse(f);[...$("fpick").children].forEach(x=>x.setAttribute("aria-pressed","false"));btn.setAttribute("aria-pressed","true");$("fbig").innerHTML=sub(f);$("cfb").innerHTML="";
+$("rows").innerHTML=Object.keys(ans).map(e=>`<div class="row"><label for="in_${e}"><b>${e}</b> (${NAME[e][0]})</label><input type="number" min="0" id="in_${e}" inputmode="numeric"></div>`).join("")}
+F.forEach((f,i)=>{const b=document.createElement("button");b.innerHTML=sub(f);b.setAttribute("aria-pressed","false");b.onclick=()=>pickF(f,b);$("fpick").appendChild(b)});
+pickF(F[0],$("fpick").children[0]);
+$("chk").onclick=()=>{let ok=0,n=0;for(const e in ans){n++;if(+$("in_"+e).value===ans[e]&&$("in_"+e).value!=="")ok++}
+$("cfb").innerHTML=`<div class="fb ${ok===n?"ok":"bad"}">${ok===n?"Correct! You counted every atom.":ok+" of "+n+" correct. Check the subscripts and parentheses, then try again."}</div>`};
+$("show").onclick=()=>{$("cfb").innerHTML=`<div class="note">${HOW[cur]}<br><b>Total:</b> ${Object.entries(ans).map(([e,c])=>c+" "+e).join(", ")}</div>`};
+// Tab 3
+const Q=[["Which of these is an element?",["H<sub>2</sub>O","CO<sub>2</sub>","Fe","CH<sub>4</sub>"],2,"Fe is iron, one kind of atom, so it is an element."],
+["Which statement describes a compound?",["One kind of atom only","Two or more kinds of atoms joined","A single atom","Always a gas"],1,"A compound is made of atoms from two or more different elements."],
+["What does the subscript 2 in H₂O tell you?",["2 oxygen atoms","2 hydrogen atoms","2 water molecules","2 compounds"],1,"A subscript counts the atom right before it, so there are 2 hydrogen atoms."],
+["How many atoms of each kind are in Ca(OH)₂?",["1 Ca, 1 O, 1 H","1 Ca, 2 O, 2 H","2 Ca, 1 O, 1 H","1 Ca, 2 O, 1 H"],1,"The 2 after the parentheses multiplies O and H, so there are 2 O and 2 H."],
+["How many hydrogen atoms are in 2NH₃?",["3","5","6","2"],2,"NH₃ has 3 H. The 2 in front doubles it: 3 × 2 = 6."],
+["Which is a molecule of an element?",["H<sub>2</sub>O","O<sub>2</sub>","NaCl","CO<sub>2</sub>"],1,"O₂ has 2 atoms joined, both oxygen. One kind of atom, so it is an element."]];
+let sc=0,done=0;
+Q.forEach(([q,o,c,why],qi)=>{const d=document.createElement("div");d.className="q";d.innerHTML=`<p><b>${qi+1}.</b> ${q}</p><div class="opts"></div><div></div>`;
+o.forEach((t,i)=>{const b=document.createElement("button");b.innerHTML=t;b.onclick=()=>{[...d.querySelectorAll("button")].forEach(x=>x.disabled=true);b.classList.add(i===c?"right":"wrong");if(i!==c)d.querySelectorAll("button")[c].classList.add("right");
+d.lastChild.innerHTML=`<div class="fb ${i===c?"ok":"bad"}">${i===c?"Correct. ":"Not quite. "}${why}</div>`;done++;if(i===c)sc++;$("score").textContent=`Score: ${sc} of ${Q.length}${done===Q.length?" (finished)":""}`};d.querySelector(".opts").appendChild(b)});$("quiz").appendChild(d)});
+</script></body></html>
